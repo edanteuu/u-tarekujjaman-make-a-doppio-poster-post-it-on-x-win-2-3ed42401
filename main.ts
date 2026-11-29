@@ -30,6 +30,13 @@ if (typeof post.url !== 'string' || !/^https:\/\/(x\.com|twitter\.com)\/[^/]+\/s
   process.exit(1);
 }
 
+// A real X post id is a long number; a short one is a stand-in, not a post.
+const statusId = post.url.split('/status/')[1];
+if (!statusId || statusId.length < 10) {
+  console.error(`POST.json names a post id too short to be real: ${JSON.stringify(post.url)}`);
+  process.exit(1);
+}
+
 mkdirSync(OUTPUT_DIR, { recursive: true });
 copyFileSync(postPath, join(OUTPUT_DIR, 'POST.json'));
 console.log(`POST.json copied for ${post.url}`);
